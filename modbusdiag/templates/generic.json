@@ -1,0 +1,37 @@
+{
+  "format": "modbusdiag-profile",
+  "version": 2,
+  "name": "Genérico",
+  "manufacturer": "",
+  "notes": "Perfil vacío para cualquier equipo. Añade los registros del mapa Modbus del fabricante. Si el manual numera desde 1 (40001), la dirección en la trama es 0: al añadir un registro puedes escribirla como referencia 40001. Si no tienes el mapa, usa Escáner → Direcciones para descubrir qué responde.",
+  "read": {
+    "max_block": 32,
+    "max_gap": 4
+  },
+  "probe": {
+    "function": 3,
+    "address": 0,
+    "count": 1
+  },
+  "registers": [
+    {
+      "name": "Registro 0",
+      "address": 0,
+      "type": "U16",
+      "function": 3,
+      "divisor": 1.0,
+      "offset": 0.0,
+      "unit": "",
+      "byte_order": "ABCD",
+      "poll": true,
+      "chart": false,
+      "decimals": null,
+      "description": ""
+    }
+  ],
+  "template_id": "generic",
+  "seed": true,
+  "addressing": {
+    "mode": "literal"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format": "modbusdiag-profile",
+  "version": 2,
+  "template_id": "hg702",
+  "seed": true,
+  "name": "HYDROGUARD HG-702",
+  "manufacturer": "HYDROGUARD",
+  "notes": "Analizador de agua. Por defecto Slave ID 2, 19200 8E2. El manual da las direcciones como 30000/40000/10000 sin aclarar si son la dirección real o una referencia con desplazamiento: prueba los dos modos de direccionamiento (en Registros o en el escáner con «ambas»). Si los Float32 salen absurdos, cambia a «swapped» (CDAB). Unidades a confirmar con la pantalla del equipo. Todo el perfil es de solo lectura.",
+  "read": {"max_block": 1, "max_gap": 0},
+  "probe": {"function": 4, "address": 30000, "count": 2},
+  "addressing": {"mode": "offset", "bases": {"1": 0, "2": 10000, "3": 40000, "4": 30000}},
+  "connection": {"baudrate": 19200, "parity": "E", "stopbits": 2, "unit": 2},
+  "registers": [
+    {"name": "Cloro libre", "address": 30000, "type": "F32", "function": 4, "unit": "mg/l", "chart": true, "read_only": true},
+    {"name": "pH", "address": 30002, "type": "F32", "function": 4, "unit": "pH", "chart": true, "read_only": true},
+    {"name": "Redox", "address": 30004, "type": "F32", "function": 4, "unit": "mV", "chart": true, "read_only": true},
+    {"name": "Temperatura", "address": 30006, "type": "F32", "function": 4, "unit": "°C", "chart": true, "read_only": true},
+    {"name": "Caudal", "address": 30008, "type": "F32", "function": 4, "unit": "", "read_only": true, "description": "Unidad según la configuración del equipo"},
+    {"name": "Turbidez", "address": 30010, "type": "F32", "function": 4, "unit": "NTU", "read_only": true},
+    {"name": "Cloro total", "address": 30012, "type": "F32", "function": 4, "unit": "mg/l", "read_only": true},
+    {"name": "Cloro combinado", "address": 30014, "type": "F32", "function": 4, "unit": "mg/l", "read_only": true},
+    {"name": "Conductividad", "address": 30016, "type": "F32", "function": 4, "unit": "µS/cm", "read_only": true},
+    {"name": "Alarmas colorímetro", "address": 30018, "type": "Binary16", "function": 4, "read_only": true,
+     "bit_names": {"0": "Reactivo bajo", "1": "Sin reactivos", "2": "Sin DPD3", "3": "Sin flujo",
+                   "4": "Apagado externo", "5": "Celda sucia", "6": "Cambiar luz",
+                   "7": "Error comunicación colorímetro", "8": "Pistón atascado"}},
+    {"name": "ID del controlador", "address": 30019, "type": "U16", "function": 4, "read_only": true},
+    {"name": "Formato Modbus", "address": 40000, "type": "U16", "function": 3, "read_only": true},
+    {"name": "Intervalo de medición", "address": 40001, "type": "U16", "function": 3, "read_only": true},
+    {"name": "Bobinas 0–5", "address": 0, "type": "Bits", "function": 1, "length": 6, "read_only": true},
+    {"name": "Entradas discretas 10015–10057", "address": 10015, "type": "Bits", "function": 2, "length": 43, "read_only": true}
+  ]
+}
