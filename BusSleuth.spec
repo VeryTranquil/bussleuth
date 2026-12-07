@@ -1,6 +1,8 @@
 # -*- mode: python ; coding: utf-8 -*-
 # Construir con:  pyinstaller BusSleuth.spec --noconfirm
-# Resultado:      dist/BusSleuth.exe  (un único archivo, sin consola)
+# Resultado:      dist/BusSleuth/BusSleuth.exe  (carpeta "onedir", sin consola)
+# Se usa carpeta y no un único .exe: el modo onefile se descomprime en %TEMP% en cada
+# arranque y los antivirus lo interrumpen ("Failed to extract ... decompression").
 
 import sys
 sys.path.insert(0, SPECPATH)
@@ -37,10 +39,8 @@ pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
 exe = EXE(
     pyz,
     a.scripts,
-    a.binaries,
-    a.zipfiles,
-    a.datas,
     [],
+    exclude_binaries=True,
     name="BusSleuth",
     debug=False,
     strip=False,
@@ -48,4 +48,13 @@ exe = EXE(
     console=False,
     icon="assets/app.ico",
     version=VERSION_FILE,
+)
+coll = COLLECT(
+    exe,
+    a.binaries,
+    a.zipfiles,
+    a.datas,
+    strip=False,
+    upx=False,
+    name="BusSleuth",
 )

@@ -32,7 +32,7 @@ addressing, word-swapped floats, a gateway timeout that is too short… and sugg
   addresses like `N7:0`, `F8:1`, `T4:0.ACC` and lets you **watch variables** with their current value. Never transmits.
 - **DEMO port**: try everything without hardware (simulated meter, water analyzer and genset controller).
 - Six themes: **Dark Modern**, **Tokyo Night**, **Sakura** (pink), **Ember** (orange), **Light Modern** and **Solarized Light**. Keyboard shortcuts for everything (F1).
-- No telemetry, no account, no internet needed. A single portable `.exe` or an installer that needs no admin rights.
+- No telemetry, no account, no internet needed. A portable zip (unzip and run) or an installer that needs no admin rights.
 
 | | |
 |---|---|
@@ -71,7 +71,7 @@ Tests: `pip install -r requirements-dev.txt` and `python -m pytest -q tests`.
 
 ## Build
 
-- `build.bat` creates the virtual environment, runs the tests and builds `dist\BusSleuth.exe` with PyInstaller.
+- `build.bat` creates the virtual environment, runs the tests and builds `dist\BusSleuth\BusSleuth.exe` (folder build) with PyInstaller.
   If [Inno Setup 6](https://jrsoftware.org/isinfo.php) is installed it also builds the installer.
 - GitHub Actions (`.github/workflows/build.yml`) builds and tests on every push, and on a `vX.Y.Z` tag creates a draft
   release with the installer, the portable zip and SHA-256 checksums.

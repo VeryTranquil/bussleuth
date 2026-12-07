@@ -1,6 +1,6 @@
 @echo off
 REM ---------------------------------------------------------------
-REM  Construye dist\BusSleuth.exe en Windows (requiere Python 3.10+)
+REM  Construye dist\BusSleuth\BusSleuth.exe en Windows (requiere Python 3.10+)
 REM ---------------------------------------------------------------
 setlocal
 cd /d "%~dp0"
@@ -76,7 +76,7 @@ if exist "%ISCC%" (
 
 echo.
 echo ============================================================
-echo  LISTO:  %CD%\dist\BusSleuth.exe
+echo  LISTO:  %CD%\dist\BusSleuth\BusSleuth.exe
 echo ============================================================
 start "" explorer "%CD%\dist"
 pause

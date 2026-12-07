@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.0.1
+
+**Fixed**
+- The app could fail to start with *"Failed to extract PySide6\QtOpenGL.pyd: decompression resulted in return code -1"* (usually caused by the antivirus scanning the temporary files). BusSleuth is now shipped as a folder instead of a single self-extracting `.exe`: it no longer unpacks anything at start-up, and it opens faster.
+- The portable zip now contains a `BusSleuth` folder: unzip it and run `BusSleuth.exe` inside it.
+
 ## 5.0.0 — first public release
 
 **New**

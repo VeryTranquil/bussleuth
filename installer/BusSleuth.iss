@@ -1,10 +1,10 @@
 ; Instalador de BusSleuth (Inno Setup 6: https://jrsoftware.org/isinfo.php)
-; Compilar:  iscc /DAppVersion=5.0.0 installer\BusSleuth.iss
-; Requiere dist\BusSleuth.exe (build.bat o PyInstaller) y genera dist\BusSleuth-<versión>-setup.exe
+; Compilar:  iscc /DAppVersion=5.0.1 installer\BusSleuth.iss
+; Requiere la carpeta dist\BusSleuth\ (build.bat o PyInstaller) y genera dist\BusSleuth-<versión>-setup.exe
 ; Se instala para el usuario actual: no pide permisos de administrador.
 
 #ifndef AppVersion
-  #define AppVersion "5.0.0"
+  #define AppVersion "5.0.1"
 #endif
 #ifndef AppPublisher
   #define AppPublisher "David Felipe Garavito"
@@ -44,10 +44,17 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
-Source: "..\dist\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\dist\BusSleuth\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
 Source: "..\THIRD_PARTY_NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\examples\*.pcap"; DestDir: "{app}\examples"; Flags: ignoreversion
+
+[InstallDelete]
+; Borra las librerías de la versión anterior para no mezclar archivos viejos y nuevos
+Type: filesandordirs; Name: "{app}\_internal"
+
+[UninstallDelete]
+Type: filesandordirs; Name: "{app}\_internal"
 
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"

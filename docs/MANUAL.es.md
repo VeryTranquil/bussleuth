@@ -254,7 +254,7 @@ python run.py
 build.bat
 ```
 
-Crea `.venv`, instala dependencias, **pasa los tests** y genera `dist\BusSleuth.exe`: un solo archivo, sin consola, con icono y con la versión en Propiedades → Detalles. No se usa UPX, para evitar falsos positivos del antivirus.
+Crea `.venv`, instala dependencias, **pasa los tests** y genera la carpeta `dist\BusSleuth\` con `BusSleuth.exe` (sin consola, con icono y con la versión en Propiedades → Detalles). Se usa carpeta y no un único .exe porque así arranca más rápido y el antivirus no interrumpe la descompresión. No se usa UPX, para evitar falsos positivos del antivirus.
 
 **Instalador:** con [Inno Setup 6](https://jrsoftware.org/isinfo.php) instalado, `build.bat` genera además
 `dist\BusSleuth-<versión>-setup.exe` (instalación por usuario, sin permisos de administrador, español/inglés).

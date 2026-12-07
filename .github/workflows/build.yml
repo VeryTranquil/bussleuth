@@ -51,9 +51,10 @@ jobs:
         run: |
           $v = "${{ steps.ver.outputs.version }}"
           New-Item -ItemType Directory -Force portable | Out-Null
-          Copy-Item dist\BusSleuth.exe, LICENSE, THIRD_PARTY_NOTICES.txt portable\
-          Copy-Item examples portable\examples -Recurse
-          Compress-Archive -Path portable\* -DestinationPath "dist\BusSleuth-$v-portable.zip" -Force
+          Copy-Item dist\BusSleuth portable\BusSleuth -Recurse
+          Copy-Item LICENSE, THIRD_PARTY_NOTICES.txt portable\BusSleuth\
+          Copy-Item examples portable\BusSleuth\examples -Recurse
+          Compress-Archive -Path portable\BusSleuth -DestinationPath "dist\BusSleuth-$v-portable.zip" -Force
 
       - name: Checksums
         shell: pwsh
